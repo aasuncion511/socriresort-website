@@ -138,7 +138,7 @@
       <div class="hold-box">
         <h2 id="holdTitle">This date is on hold</h2>
         <p id="holdText">Your chosen date and time is on hold, waiting for payment from a guest who inquired first.</p>
-        <p>Want us to tell you if it opens up? Continue with your request and we’ll notify you by email (and on Messenger, if you’ve messaged our Page). If the first guest pays, we’ll let you know so you can pick another date.</p>
+        <p>Want us to tell you if it opens up? Continue with your request and our team will contact you if the date opens up. If the first guest pays, we’ll let you know so you can pick another date.</p>
         <p>Or choose a new date and time.</p>
         <div class="btns"><button type="button" class="go" id="holdGo">Continue and notify me</button><button type="button" class="other" id="holdOther">Choose another date</button></div>
       </div>
@@ -217,7 +217,7 @@
         <label class="f">Voucher code<input name="voucher" placeholder="e.g. SOCRI5" autocapitalize="characters"><small>One code per booking. Applies to the package rate. Valid until 31 Mar 2027. We confirm the discount when we call you.</small></label>
       </fieldset>
       <label class="agree"><input type="checkbox" name="ack" required> <span>I understand this is a booking request. My date is confirmed only when the Socri team confirms it. *</span></label>
-      <label class="agree"><input type="checkbox" name="consent"> <span>Yes, send me Socri promos and updates by email/SMS.</span></label>
+      <label class="agree"><input type="checkbox" name="consent"> <span>Yes, send me Socri promos and updates by email.</span></label>
       <p style="font-size:14px;color:var(--muted)">By sending, you agree to our <a href="/privacy">Privacy Notice</a> and <a href="/terms">Terms</a>.</p>
       <button type="submit" class="submit" id="fSend">Send booking request</button>
       <p class="err" id="fErr" role="alert" hidden></p>
@@ -260,7 +260,7 @@
   })();
 </script>
 <script>
-  // V3.0 (no HighLevel): one Google Apps Script web app checks dates and receives requests.
+  // One Google Apps Script web app checks dates and receives requests.
   window.SCR_CONFIG = Object.assign({
     api: 'https://script.google.com/macros/s/AKfycbygIT_TTYNPMCr67LJINiTesx838ds0p9sSq8QbG-HK5c_QfFfb3WLzaYJ-QyhKBs-p/exec',          // Google Apps Script web app URL (…/exec) — filled at go-live
     calendarId: 'bcdd61a0092630f64881843ccdff65badd6eba83e63dd14df2fe8e8095aa8079@group.calendar.google.com'    // "Socri Bookings" calendar ID (free/busy only) — filled at go-live
