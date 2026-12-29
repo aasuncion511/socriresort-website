@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a Booking Request — Socri Private Resort</title>
+<meta name="description" content="Send your booking request to Socri Private Resort, Iponan, Cagayan de Oro. Our team checks availability and confirms your booking with you directly.">
+<link rel="canonical" href="https://socriresort.com/booking">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#173c49; --ocean:#4c788a; --sky:#b1cdd0; --sun:#e36d3b; --sand:#f7f4ee; --cream:#fffdf8; --text:#263c40; --muted:#607478; --border:#e1e5df; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"DM Sans", Arial, sans-serif; color:var(--text); background:var(--cream); line-height:1.6; font-size:17px; }
+  header { background:var(--navy); color:#fff; padding:20px 24px; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  header a { color:#fff; text-decoration:none; display:flex; align-items:center; gap:12px; font-weight:500; }
+  header img { height:44px; width:auto; }
+  .back { font-size:15px; opacity:.85; }
+  .back:hover { opacity:1; }
+  .wrap { max-width:760px; margin:0 auto; }
+  main { padding:40px 16px 56px; }
+  h1 { font-family:"DM Serif Display", Georgia, serif; font-weight:400; color:var(--navy); font-size:40px; line-height:1.15; margin:0 0 10px; }
+  .lead { color:var(--muted); margin:0 0 20px; }
+  .note { background:#fff3ea; border:1px solid #f4d3bf; color:#8a4b2c; border-radius:14px; padding:14px 18px; margin:0 0 18px; font-size:15px; }
+  .pick { display:none; background:var(--sand); border:1px solid var(--border); border-radius:14px; padding:14px 18px; margin:0 0 18px; font-size:15px; }
+  .pick b { color:var(--navy); }
+  .bd { background:#fff; border:1px solid var(--border); border-radius:16px; padding:0 18px; margin:0 0 18px; }
+  .bd summary { cursor:pointer; font-weight:700; color:var(--navy); padding:16px 0; font-size:17px; }
+  .bd[open] { padding-bottom:16px; }
+  .bd-intro, .bd-foot { font-size:15px; color:var(--muted); margin:0 0 12px; }
+  .bd h3 { font-family:"DM Serif Display", Georgia, serif; font-weight:400; color:var(--navy); font-size:22px; margin:18px 0 10px; }
+  .bd-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .bd-card { display:block; border:1px solid var(--border); border-radius:12px; overflow:hidden; text-decoration:none; color:var(--text); background:var(--cream); }
+  .bd-card img { width:100%; height:auto; display:block; background:#fff; }
+  .bd-card span { display:block; padding:8px 10px; font-size:14px; line-height:1.35; }
+  .bd-card b { color:var(--sun); }
+  .bd-card small { color:var(--muted); }
+  @media (min-width:700px) { .bd-grid { grid-template-columns:repeat(4, minmax(0,1fr)); } }
+  .formbox { background:#fff; border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .formbox fieldset { border:0; padding:0; margin:0 0 18px; }
+  .formbox legend { font-weight:700; color:var(--navy); font-size:17px; margin:0 0 8px; padding:0; }
+  .grid2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  @media (max-width:560px) { .grid2 { grid-template-columns:1fr; } }
+  .f { display:flex; flex-direction:column; gap:4px; font-size:14px; font-weight:700; color:#315563; margin:0 0 12px; }
+  .f small { font-weight:400; color:var(--muted); }
+  .f input, .f select, .f textarea { font:inherit; font-size:16px; font-weight:400; color:var(--text); padding:10px; border:1px solid #cfdcd8; border-radius:10px; background:#fff; min-height:44px; width:100%; }
+  .f textarea { min-height:90px; resize:vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline:2px solid var(--ocean); outline-offset:1px; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px 16px; margin:0 0 12px; font-size:15px; }
+  .checks label { display:flex; gap:8px; align-items:center; font-weight:400; }
+  .checks input, .agree input { width:20px; height:20px; }
+  .agree { display:flex; gap:10px; align-items:flex-start; font-size:15px; margin:0 0 10px; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .samples { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin:0 0 12px; }
+  @media (max-width:560px) { .samples { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .samples figure { margin:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--cream); font-size:13px; }
+  .samples img { width:100%; height:auto; display:block; }
+  .samples figcaption { padding:6px 8px; line-height:1.3; }
+  .submit { width:100%; min-height:52px; border:0; border-radius:100px; background:var(--sun); color:#fff; font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  .submit[disabled] { opacity:.6; cursor:wait; }
+  .err { color:#a23b2a; font-size:14px; margin:8px 0 0; }
+  .done { background:#eef7f1; border:1px solid #bfe0cb; border-radius:16px; padding:18px; }
+  .done h2 { margin:0 0 8px; color:#2f7a52; font-size:20px; }
+  .cal { background:#fff; border:1px solid var(--border); border-radius:16px; padding:0 18px; margin:0 0 18px; }
+  .cal summary { cursor:pointer; font-weight:700; color:var(--navy); padding:16px 0; }
+  .cal iframe { width:100%; height:520px; border:0; border-radius:10px; margin:0 0 12px; }
+  .cal p { font-size:14px; color:var(--muted); margin:0 0 14px; }
+  .fallback { font-size:14px; color:var(--muted); margin:10px 4px 0; }
+  .alt { margin-top:28px; text-align:center; }
+  .alt p { color:var(--muted); margin:0 0 12px; font-size:15px; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:100px; padding:13px 22px; font-weight:700; font-size:14px; text-decoration:none; border:1px solid #bdd0d1; color:var(--navy); background:#fff; }
+  a { color:var(--ocean); }
+  footer { border-top:1px solid var(--border); color:var(--muted); font-size:14px; padding:24px; text-align:center; }
+  @media (max-width:600px) { h1 { font-size:32px; } body { font-size:16px; } main { padding:28px 12px 48px; } }
+  .chk { background:#fff; border:1px solid #e1e5df; border-radius:14px; padding:16px; margin:18px 0; }
+  .chk h2, .formhead { font-size:18px; color:var(--navy); margin:0 0 10px; }
+  .formhead { margin:18px 0 10px; }
+  .chk-row { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+  .chk-row label { display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:700; color:#315563; flex:1 1 160px; }
+  .chk-row input, .chk-row select { font:inherit; font-size:15px; padding:10px; border:1px solid #cfdcd8; border-radius:10px; background:#fff; min-height:44px; }
+  .chk-row .btn { flex:0 0 auto; min-height:44px; border:0; cursor:pointer; }
+  .chk-msg { margin-top:10px; font-size:14px; line-height:1.6; }
+  .chk-msg .ok { color:#2f7a52; } .chk-msg .held { color:#c4620f; } .chk-msg .no { color:#a23b2a; }
+  .chk-alt { margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chk-alt button { font:inherit; font-size:14px; padding:8px 12px; border-radius:999px; border:1px solid #cfdcd8; background:#fff; color:#173c49; cursor:pointer; }
+  .hold-back { position:fixed; inset:0; background:rgba(12,43,53,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:200; }
+  .hold-back[hidden] { display:none; }
+  .hold-box { background:#fff; border-radius:16px; max-width:440px; width:100%; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .hold-box h2 { margin:0 0 8px; font-size:19px; color:#c4620f; }
+  .hold-box p { margin:0 0 10px; line-height:1.55; }
+  .hold-box .btns { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .hold-box button { font:inherit; font-weight:700; min-height:44px; border-radius:999px; cursor:pointer; padding:0 16px; }
+  .hold-box .go { background:#e36d3b; color:#fff; border:0; }
+  .hold-box .other { background:#fff; color:#173c49; border:1px solid #173c49; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/"><img src="/assets/socri-logo.png" alt="Socri Private Resort"></a>
+    <a class="back" href="/">← Back to home</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Send your booking request</h1>
+    <p class="lead">Check your date and stay below, then fill in the short form. It takes about 3 minutes. Our team calls you to verify your details.</p>
+    <p class="note"><b>How booking works:</b> send your request → our team calls or messages you to verify → <b>we hold your date for up to 60 minutes</b> while you send your <b>50% deposit</b> (GCash, BPI or cash) → send us your payment screenshot by email or Messenger → we confirm your booking once your payment is verified. <b>First to pay, first to book:</b> other guests may request the same date, and the slot goes to the first guest whose deposit we receive. No payment is taken on this website.</p>
+    <div class="pick" id="pick"></div>
+
+
+    <details class="cal" id="calbox" hidden>
+      <summary>See booked dates on our calendar</summary>
+      <iframe id="calframe" title="Socri booked dates" loading="lazy"></iframe>
+      <p>Grey blocks = already booked or on hold. Names and details are never shown. Pick your date below to check it.</p>
+    </details>
+
+    <div class="chk" id="chk">
+      <h2>1. Choose your date and stay</h2>
+      <div class="chk-row">
+        <label>Date<input type="date" id="chkDate" required></label>
+        <label>Stay<select id="chkStay">
+          <option value="Day use (9AM–5PM)">Day use · 9AM–5PM</option>
+          <option value="Night use (7PM–7AM)">Night use · 7PM–7AM</option>
+          <option value="Full use (9AM–7AM)">Full use · 9AM–7AM</option>
+          <option value="Full use (7PM–5PM)">Full use · 7PM–5PM</option>
+          <option value="Custom time request">Custom time request</option>
+        </select></label>
+        <button type="button" class="btn" id="chkBtn">Check &amp; continue</button>
+      </div>
+      <div class="chk-msg" id="chkMsg" aria-live="polite"></div>
+    </div>
+    <div class="hold-back" id="holdBack" hidden role="dialog" aria-modal="true" aria-labelledby="holdTitle">
+      <div class="hold-box">
+        <h2 id="holdTitle">This date is on hold</h2>
+        <p id="holdText">Your chosen date and time is on hold, waiting for payment from a guest who inquired first.</p>
+        <p>Want us to tell you if it opens up? Continue with your request and we’ll notify you by email (and on Messenger, if you’ve messaged our Page). If the first guest pays, we’ll let you know so you can pick another date.</p>
+        <p>Or choose a new date and time.</p>
+        <div class="btns"><button type="button" class="go" id="holdGo">Continue and notify me</button><button type="button" class="other" id="holdOther">Choose another date</button></div>
+      </div>
+    </div>
+    <h2 class="formhead" id="formhead" hidden>2. Your booking request</h2>
+    <form class="formbox" id="formbox" hidden novalidate>
+      <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset>
+        <legend>Your event</legend>
+        <div class="grid2">
+          <label class="f">Package *<select name="pkg" id="fPkg" required>
+            <option value="">Choose…</option><option>Venue Only</option><option>Gathering</option><option>Bliss</option></select></label>
+          <label class="f">Occasion *<select name="occasion" required>
+            <option value="">Choose…</option><option>Birthday</option><option>Christening</option><option>Wedding/Debut</option><option>Reunion</option><option>Company event</option><option>Family outing</option><option>Other</option></select></label>
+          <label class="f">Event guests *<input name="guests" id="fGuests" type="number" min="1" max="80" inputmode="numeric" required><small>Up to 80</small></label>
+          <label class="f">Overnight guests<input name="overnight" type="number" min="0" max="30" inputmode="numeric"><small>Up to 30</small></label>
+          <label class="f">Arrival time<input name="arrival" placeholder="e.g. 8:30 AM"></label>
+          <label class="f">Program starts<input name="program" placeholder="e.g. 11:00 AM"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Your details</legend>
+        <div class="grid2">
+          <label class="f">First name *<input name="first" autocomplete="given-name" required></label>
+          <label class="f">Last name *<input name="last" autocomplete="family-name" required></label>
+          <label class="f">Mobile number *<input name="mobile" type="tel" autocomplete="tel" placeholder="09xx xxx xxxx" required></label>
+          <label class="f">Email *<input name="email" type="email" autocomplete="email" required><small>We send your request receipt here.</small></label>
+          <label class="f">Facebook name<input name="fb"><small>So we can find you on Messenger.</small></label>
+          <label class="f">Company / group<input name="company" autocomplete="organization"></label>
+          <label class="f">Barangay *<input name="brgy" required></label>
+          <label class="f">City / municipality *<input name="city" autocomplete="address-level2" required></label>
+          <label class="f">Province *<input name="province" autocomplete="address-level1" required></label>
+        </div>
+      </fieldset>
+      <fieldset id="decor" hidden>
+        <legend>Catering &amp; decor</legend>
+        <div class="grid2">
+          <label class="f">Catering guests<input name="cateringPax" type="number" min="0" max="200" inputmode="numeric"><small>Additional catering guests: ₱480 per head</small></label>
+          <label class="f">Menu set<select name="menu"><option value="">Choose…</option><option>Set A</option><option>Set B</option><option>Set C</option></select></label>
+          <label class="f">Serve date &amp; time<input name="serve" placeholder="e.g. same day, 12 noon"></label>
+          <label class="f">Tablecloth colors (2)<input name="tablecloth" placeholder="e.g. white &amp; gold"></label>
+        </div>
+        <label class="f">Dish swaps<textarea name="dishSwaps" placeholder="Any dish you want to change"></textarea></label>
+        <p class="f" style="margin-bottom:6px">Backdrop samples</p>
+        <div class="samples" id="samples"></div>
+        <div class="grid2">
+          <label class="f">Backdrop sample<select name="backdrop" id="fBackdrop"><option value="">Choose…</option></select><small>Pick the code of the sample you like.</small></label>
+          <label class="f">Color motif<input name="motif"></label>
+          <label class="f">Wordings / lettering<input name="wordings" placeholder="e.g. Happy 7th Birthday, Mia"></label>
+          <label class="f">Number standee<input name="standee" placeholder="e.g. 7"></label>
+          <label class="f">Floor accent<select name="floor"><option value="">Choose…</option><option>Buri mat</option><option>Artificial grass</option></select></label>
+        </div>
+        <label class="f">Backdrop notes<textarea name="backdropNotes" placeholder="Theme, characters, colors…"></textarea></label>
+        <p class="f"><small>Have reference pictures? Reply to our receipt email with them, or send them on Messenger.</small></p>
+      </fieldset>
+      <fieldset>
+        <legend>Extras</legend>
+        <p class="f" style="margin-bottom:6px">Outside suppliers / corkage</p>
+        <div class="checks">
+          <label><input type="checkbox" name="suppliers" value="Outside catering"> Outside catering</label>
+          <label><input type="checkbox" name="suppliers" value="Own drinks (soft drinks/beer/liquor)"> Own drinks</label>
+          <label><input type="checkbox" name="suppliers" value="Band or drums"> Band or drums</label>
+          <label><input type="checkbox" name="suppliers" value="LED lights and sounds"> LED lights and sounds</label>
+          <label><input type="checkbox" name="suppliers" value="Projector"> Projector</label>
+          <label><input type="checkbox" name="suppliers" value="Other appliances"> Other appliances</label>
+        </div>
+        <p class="f" style="margin-bottom:6px">Add-ons you're interested in</p>
+        <div class="checks">
+          <label><input type="checkbox" name="addons" value="Coffee cart"> Coffee cart</label>
+          <label><input type="checkbox" name="addons" value="Photobooth or mirror standee"> Photobooth or mirror standee</label>
+          <label><input type="checkbox" name="addons" value="Magician"> Magician</label>
+          <label><input type="checkbox" name="addons" value="Food carts"> Food carts</label>
+          <label><input type="checkbox" name="addons" value="Inflatable playground"> Inflatable playground</label>
+        </div>
+        <label class="f">Special requests<textarea name="special"></textarea></label>
+        <label class="f">Voucher code<input name="voucher" placeholder="e.g. SOCRI5" autocapitalize="characters"><small>One code per booking. Applies to the package rate. Valid until 31 Mar 2027. We confirm the discount when we call you.</small></label>
+      </fieldset>
+      <label class="agree"><input type="checkbox" name="ack" required> <span>I understand this is a booking request. My date is confirmed only when the Socri team confirms it. *</span></label>
+      <label class="agree"><input type="checkbox" name="consent"> <span>Yes, send me Socri promos and updates by email/SMS.</span></label>
+      <p style="font-size:14px;color:var(--muted)">By sending, you agree to our <a href="/privacy">Privacy Notice</a> and <a href="/terms">Terms</a>.</p>
+      <button type="submit" class="submit" id="fSend">Send booking request</button>
+      <p class="err" id="fErr" role="alert" hidden></p>
+    </form>
+    <div class="done" id="done" hidden>
+      <h2>Request sent! ✓</h2>
+      <p id="doneText">We emailed you a receipt. Our team will call or message you within 24 hours to verify your details.</p>
+      <p>Not in your inbox? Check Spam or Promotions.</p>
+      <a class="btn" href="https://m.me/socriprivateresort" target="_blank" rel="noopener">Send reference pictures on Messenger ↗</a>
+    </div>
+
+    <div class="alt">
+      <p>Prefer to chat or call?</p>
+      <div class="btns">
+        <a class="btn" href="https://m.me/socriprivateresort" target="_blank" rel="noopener">Chat on Messenger ↗</a>
+        <a class="btn" href="tel:+639674385657">Call 0967 438 5657</a>
+        <a class="btn" href="tel:+639054568510">Call 0905 456 8510</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © Socri Private Resort · Iponan, Cagayan de Oro · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+</footer>
+
+<script>
+  // Show the package/guests/rate the guest picked on the homepage (date and stay are checked and passed to the form below).
+  (function () {
+    var q = new URLSearchParams(location.search), parts = [];
+    [['pkg','Package'],['guests','Guests'],['rate','Published base rate']].forEach(function (k) {
+      var v = (q.get(k[0]) || '').slice(0, 80); if (v) parts.push([k[1], v]);
+    });
+    if (!parts.length) return;
+    var box = document.getElementById('pick'), t = document.createElement('div');
+    t.textContent = 'You picked: '; t.style.fontWeight = '700'; t.style.color = 'var(--navy)'; box.appendChild(t);
+    parts.forEach(function (p) { var d = document.createElement('div'); d.textContent = p[0] + ': ' + p[1]; box.appendChild(d); });
+    var n = document.createElement('div'); n.textContent = 'We fill in your package, date, stay and guests in the form below. Please check them.'; n.style.marginTop = '6px'; box.appendChild(n);
+    box.style.display = 'block';
+  })();
+</script>
+<script>
+  // V3.0 (no HighLevel): one Google Apps Script web app checks dates and receives requests.
+  window.SCR_CONFIG = Object.assign({
+    api: '',          // Google Apps Script web app URL (…/exec) — filled at go-live
+    calendarId: ''    // "Socri Bookings" calendar ID (free/busy only) — filled at go-live
+  }, window.SCR_TEST_CONFIG || {});
+  (function () {
+    var C = window.SCR_CONFIG, STAYS = ['Day use (9AM–5PM)', 'Night use (7PM–7AM)', 'Full use (9AM–7AM)', 'Full use (7PM–5PM)', 'Custom time request'];
+    function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    if (C.calendarId) {
+      document.getElementById('calframe').src = 'https://calendar.google.com/calendar/embed?' + new URLSearchParams({ src: C.calendarId, ctz: 'Asia/Manila', mode: 'MONTH', showTitle: '0', showPrint: '0', showCalendars: '0', showTz: '0' }).toString();
+      document.getElementById('calbox').hidden = false;
+    }
+    function checkDate(date, stay, cb) {
+      if (!C.api) return cb('unknown');
+      fetch(C.api + '?' + new URLSearchParams({ a: 'check', d: date, s: stay }).toString(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : { state: 'unknown' }; })
+        .then(function (j) { cb(j && j.state ? j.state : 'unknown'); })
+        .catch(function () { cb('unknown'); });
+    }
+    var q = new URLSearchParams(location.search), dEl = document.getElementById('chkDate'), sEl = document.getElementById('chkStay'), msg = document.getElementById('chkMsg');
+    var form = document.getElementById('formbox'), pkgEl = document.getElementById('fPkg');
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var max = new Date(today.getFullYear(), today.getMonth() + 12, today.getDate());
+    dEl.min = iso(today); dEl.max = iso(max);
+    var d = q.get('d') || '', s = q.get('s') || q.get('stay') || '';
+    if (!d && q.get('date')) { var p = new Date(q.get('date')); if (!isNaN(p)) d = iso(p); }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) dEl.value = d;
+    var codes = { day: 'Day use (9AM–5PM)', night: 'Night use (7PM–7AM)', full: 'Full use (9AM–7AM)' };
+    if (codes[s]) sEl.value = codes[s]; else if (STAYS.indexOf(s) >= 0) sEl.value = s;
+    var pkgRaw = (q.get('pkg') || '').toLowerCase();
+    pkgEl.value = /bliss/.test(pkgRaw) ? 'Bliss' : /gather/.test(pkgRaw) ? 'Gathering' : /venue/.test(pkgRaw) ? 'Venue Only' : '';
+    var guestsN = ((q.get('guests') || '').match(/\d+/g) || []).pop();
+    if (guestsN) document.getElementById('fGuests').value = guestsN;
+    // backdrop samples (Gathering + Bliss only)
+    var SAMPLES = [['g1-classic-arch', 'Gathering G1 – Classic Arch (dusty blue, sand & cream)'], ['g2-floral-arch', 'Gathering G2 – Floral Arch (blush, nude & white)'], ['g3-round-panel', 'Gathering G3 – Round Panel (baby blue, white & chrome blue)'], ['g4-arch-pedestal', 'Gathering G4 – Arch + Pedestal (pink, peach & gold)'], ['b1-princess', 'Bliss B1 – Princess'], ['b2-mermaid', 'Bliss B2 – Mermaid'], ['b3-minions', 'Bliss B3 – Minions'], ['b4-race-cars', 'Bliss B4 – Race Cars']];
+    var grid = document.getElementById('samples'), bsel = document.getElementById('fBackdrop');
+    SAMPLES.forEach(function (x) {
+      var f = document.createElement('figure'), a = document.createElement('a'), img = document.createElement('img'), cap = document.createElement('figcaption');
+      a.href = '/assets/backdrops/' + x[0] + '-large.webp'; a.target = '_blank'; a.rel = 'noopener';
+      img.src = '/assets/backdrops/' + x[0] + '-small.webp'; img.alt = x[1]; img.loading = 'lazy';
+      cap.textContent = x[1]; a.appendChild(img); f.appendChild(a); f.appendChild(cap); grid.appendChild(f);
+      var o = document.createElement('option'); o.textContent = x[1]; bsel.appendChild(o);
+    });
+    var oc = document.createElement('option'); oc.textContent = 'Custom / other theme (additional fee may apply)'; bsel.appendChild(oc);
+    function syncPkg() { document.getElementById('decor').hidden = !(pkgEl.value === 'Gathering' || pkgEl.value === 'Bliss'); }
+    pkgEl.onchange = syncPkg; syncPkg();
+    var chosen = null;
+    function openForm(date, stay, waitlist) {
+      chosen = { date: date, stay: stay, waitlist: !!waitlist };
+      document.getElementById('formhead').hidden = false; form.hidden = false;
+    }
+    function closeForm() { document.getElementById('formhead').hidden = true; form.hidden = true; chosen = null; }
+    function fmt(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-PH', { weekday: 'short', month: 'short', day: 'numeric' }); }
+    function check() {
+      var date = dEl.value, stay = sEl.value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { msg.innerHTML = '<span class="no">Please choose a date.</span>'; dEl.focus(); closeForm(); return; }
+      var dt = new Date(date + 'T00:00:00');
+      if (dt < today || dt > max) { msg.innerHTML = '<span class="no">Please choose a date from today up to 12 months ahead.</span>'; closeForm(); return; }
+      msg.textContent = 'Checking your date…';
+      checkDate(date, stay, function (r) {
+        if (r === 'unknown') { msg.innerHTML = '<span class="ok">We couldn’t check this date just now. Send your request and our team will check it on the call.</span>'; openForm(date, stay); return; }
+        if (r === 'booked') { closeForm(); msg.innerHTML = '<span class="no"><b>Sorry, this date and stay is already booked.</b> Please choose another date or stay.</span>'; return; }
+        if (r === 'held') {
+          closeForm();
+          document.getElementById('holdText').textContent = 'Your chosen date and time (' + fmt(date) + ', ' + stay + ') is on hold, waiting for payment from a guest who inquired first.';
+          var hb = document.getElementById('holdBack'); hb.hidden = false; document.getElementById('holdGo').focus();
+          document.getElementById('holdGo').onclick = function () { hb.hidden = true; msg.innerHTML = '<span class="held"><b>This date is on hold for another guest.</b> Send your request and we’ll tell you if it opens up, or if it gets booked.</span>'; openForm(date, stay, true); };
+          document.getElementById('holdOther').onclick = function () { hb.hidden = true; msg.innerHTML = '<span class="held">Please choose another date or stay.</span>'; dEl.focus(); };
+          return;
+        }
+        msg.innerHTML = '<span class="ok"><b>Good news — this slot is open.</b> Fill in the form below; our team will call you to verify.</span>'; openForm(date, stay);
+      });
+    }
+    document.getElementById('chkBtn').onclick = check;
+    dEl.onchange = sEl.onchange = function () { closeForm(); msg.textContent = ''; };
+    if (dEl.value) check();
+    // submit
+    var err = document.getElementById('fErr'), send = document.getElementById('fSend');
+    function fail(t) { err.textContent = t; err.hidden = false; }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault(); err.hidden = true;
+      if (!chosen) { fail('Please check your date and stay first (step 1).'); return; }
+      var bad = Array.prototype.find.call(form.querySelectorAll('[required]'), function (el) { return el.type === 'checkbox' ? !el.checked : !String(el.value).trim(); });
+      if (bad) { fail('Please fill in: ' + (bad.closest('label').textContent.replace('*', '').trim().split('\n')[0]).slice(0, 80)); bad.focus(); return; }
+      var em = form.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { fail('Please check your email address.'); form.email.focus(); return; }
+      var fd = new FormData(form), data = { date: chosen.date, stay: chosen.stay, waitlist: chosen.waitlist };
+      fd.forEach(function (v, k) { if (k === 'suppliers' || k === 'addons') (data[k] = data[k] || []).push(v); else data[k] = v; });
+      data.ack = form.ack.checked; data.consent = form.consent.checked;
+      if (!C.api) { fail('Our booking form is offline right now. Please message us on Messenger or call 0967 438 5657.'); return; }
+      send.disabled = true; send.textContent = 'Sending…';
+      fetch(C.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.err) || 'failed');
+          form.hidden = true; document.getElementById('formhead').hidden = true; document.getElementById('chk').hidden = true;
+          if (j.ref) document.getElementById('doneText').textContent = 'Your request number is ' + j.ref + '. We emailed you a receipt. Our team will call or message you within 24 hours to verify your details.';
+          var dn = document.getElementById('done'); dn.hidden = false; dn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        })
+        .catch(function (e) {
+          send.disabled = false; send.textContent = 'Send booking request';
+          fail(/date/.test(e.message) ? 'Please choose a date from today onward.' : 'Sorry, we couldn’t send your request. Please try again, or message us on Messenger / call 0967 438 5657.');
+        });
+    });
+  })();
+</script>
+</body>
+</html>
